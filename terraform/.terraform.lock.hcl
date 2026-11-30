@@ -2,18 +2,18 @@
 # Manual edits may be lost in future updates.
 
 provider "registry.terraform.io/chainguard-dev/apko" {
-  version     = "1.2.27"
-  constraints = "1.2.27"
+  version     = "1.2.33"
+  constraints = "1.2.33"
   hashes = [
-    "h1:+3XcsFEYEV8uXPEHXMa3xlbC1nszl+1+AgS7WVWpFPs=",
-    "h1:YX86pbXrh3fObuHlXaJkKmBlkmxUvMC/10L1KLRxLIo=",
-    "h1:ZkAyBXsFBeeUPLxJSgYlkScKWjKpwGv0CJGqFJd0uoA=",
-    "h1:u2iWTbYR+9SLSViOx4TGinB3oZFtz6I8wXOuzTwAHkM=",
-    "zh:07fedebfb649d9556a7f2c543ebd95631c3cd9a00c6a861cdffb7909c2b6a85a",
-    "zh:4bd137d012a49a389ee4f92dbcf1ff2abd1b993c8bbad43d6b8cd2798bfa59a9",
-    "zh:5adf15c14c204a3075a3a01409b4d6762f41a7b1f40754f560ff0320ec09936e",
+    "h1:/Xia1/dB5NcB41c85KvyPAx03GoMxdWMxO57SdKJmoo=",
+    "h1:/ZqRmwU+v9Hs7NKV24NPNHGWOw12NTOJxNZvWE79/zU=",
+    "h1:56X5vR8CCGkVWS8f6ypg8StthZwcLmlp0rbGugDAzuk=",
+    "h1:QYlK95+U+EJ41WtIvRy8k8+5zWiA8ReJSy8p1cy8glk=",
+    "zh:0adbaea5a0ba2a7470c2c08b19a91c2a5004fcb25b5022678eb2c49a45315d76",
+    "zh:6e8348ec59cce6c47abbc9078760fb1d674ca45b10fb95dcc2f01e091e14816a",
     "zh:890df766e9b839623b1f0437355032a3c006226a6c200cd911e15ee1a9014e9f",
-    "zh:ce9a7d3e1c714d7b67ad0e645684a7725f585b811ff9c2e6dae80404af76e5ef",
+    "zh:c5c537ade0a029f1597185f0e5d8e63443828785cc10e57983c2c51f14e62bbe",
+    "zh:edc1c95994f13a5889faca6993897b34ac3693eb244f77df0098ef93a7bafa6d",
   ]
 }
 
