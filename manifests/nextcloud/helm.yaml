@@ -22,7 +22,7 @@ spec:
         images:
           - name: docker.io/library/nextcloud
             newTag: 35.0.3 # {"$imagepolicy": "nextcloud:nextcloud:tag"}
-            digest: sha256:f44180601f18e7664557232b4c5edb0eb4a82d649c05b93313f4e15909553d42 # {"$imagepolicy": "nextcloud:nextcloud:digest"}
+            digest: sha256:8b59ac6b521409e84ae084429f1cc9e4b381aa39d836ac38f7a03e9fb913fd9f # {"$imagepolicy": "nextcloud:nextcloud:digest"}
   values:
     image:
       flavor: apache
