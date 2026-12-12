@@ -17,6 +17,9 @@ spec:
         name: democratic-csi
         namespace: flux-system
       interval: 24h0m0s
+  valuesFrom:
+    - kind: Secret
+      name: truenas-api-values
   values:
     fullnameOverride: truenas-api-iscsi
     csiDriver:
@@ -45,7 +48,6 @@ spec:
           protocol: https
           host: 192.168.1.100
           port: 443
-          apiKey: 1-40FRDa0iV8ISwzRCzjZ62BTPEu86ebv2C8mx2JHwWCZal4w5oTf3uQmAWlnzMeSf
           allowInsecure: true
         zfs:
           datasetParentName: media/data/k8s/vols
@@ -124,6 +126,9 @@ spec:
         name: democratic-csi
         namespace: flux-system
       interval: 24h0m0s
+  valuesFrom:
+    - kind: Secret
+      name: truenas-api-values
   values:
     fullnameOverride: truenas-api-nfs
     csiDriver:
@@ -152,7 +157,6 @@ spec:
           protocol: https
           host: 192.168.1.100
           port: 443
-          apiKey: 1-40FRDa0iV8ISwzRCzjZ62BTPEu86ebv2C8mx2JHwWCZal4w5oTf3uQmAWlnzMeSf
           allowInsecure: true
         zfs:
           datasetParentName: media/data/k8s/vols
