@@ -27,6 +27,9 @@ spec:
   values:
     fullnameOverride: redis-master
     deploymentStrategy: Recreate
+    resources:
+      requests:
+        cpu: 100m
     auth:
       enabled: true
       usersExistingSecret: redis
