@@ -9,8 +9,8 @@ resources:
   - images.yaml
 images:
   - name: dock.mau.dev/mautrix/gmessages
-    newTag: v0.2611.0 # {"$imagepolicy": "synapse:mautrix-gmessages:tag"}
-    digest: "sha256:1e1fc8032e240f2eadc5303a6da3349aac541d47d50f41d80c0bbd9ac0266306" # {"$imagepolicy": "synapse:mautrix-gmessages:digest"}
+    newTag: v0.2612.0 # {"$imagepolicy": "synapse:mautrix-gmessages:tag"}
+    digest: "sha256:41bc790326f43adc3a074b20ee42e4a01cd94dba5cbc51e4a830de13f8a6e7e1" # {"$imagepolicy": "synapse:mautrix-gmessages:digest"}
 labels:
   - includeSelectors: true
     pairs:
