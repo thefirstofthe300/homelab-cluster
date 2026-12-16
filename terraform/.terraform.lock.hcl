@@ -18,17 +18,17 @@ provider "registry.terraform.io/chainguard-dev/apko" {
 }
 
 provider "registry.terraform.io/chainguard-dev/oci" {
-  version     = "0.2.4"
-  constraints = "0.2.4"
+  version     = "0.5.0"
+  constraints = "0.5.0"
   hashes = [
-    "h1:/lzNjDfP77RlRlznVSJ8OTTvRhDHKqk3DPNXt5R46E0=",
-    "h1:E0x6zC1tRvy3t7m4Ogkhh6LGx+8KC8iKqZWfFaNUrBc=",
-    "h1:xFmMwq/jgkUp3JeeQXV8KgVnaR0T3pStRfbpohziSrM=",
-    "h1:ybOM1czmxIdRxSEvI+JSV/gaGpAB0pWkt8nolSH3r5g=",
+    "h1:A1BOOLUw/iPb9Gf1h6f9MW5w2h578hFfKLAc6MaOAQk=",
+    "h1:QRpIsndnzwV5LtKatX7gVXEGAkp4e/bi7Y69X4+5zzU=",
+    "h1:g2T5KmBBqaGm1u28aHpsyAFjuOUVqDeve5dVsywyT+o=",
+    "h1:u/vC132CJuIgEaCckKp+UXbeI24PGgfwomPsPb3h9YY=",
+    "zh:044c63cfcb9ae54ef4b20a1d866970d2b3ef2867ba3080b331e4ad2cde7fd931",
+    "zh:43053fe53a57b5f29c0edb78df9a5d83011d35bb9a77f249bff462716bf697be",
     "zh:890df766e9b839623b1f0437355032a3c006226a6c200cd911e15ee1a9014e9f",
-    "zh:9f7eaa7692b64f8561cdb36285740224646d4a4ea075d9b6e3e0b6d58d38d6c4",
-    "zh:a7b10775b87cdbf7ecba7e31bf2dcaaca9f11984e8b55f9613ce295090877234",
-    "zh:b3906093ed79b06f7cee524a2982a6a8a15e72a1d5c14f53a1d751a28eb02812",
-    "zh:d8be61fea041a68651f4454ac1fe8b302bba0c572ef5172a8196e9c5310e74e6",
+    "zh:8b36ed8b8f5ab5a47e0a1f7fef45439ac240d93d52a06d94d35d0dbaf7c21a89",
+    "zh:8c2eb96938984a772ca3f835b3e816633a3664eaf1ff739f92bacb952ab208ea",
   ]
 }
