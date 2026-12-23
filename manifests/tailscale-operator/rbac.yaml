@@ -1,0 +1,15 @@
+---
+# Tailnet users reach this group through a tailscale.com/cap/kubernetes
+# impersonate grant in the tailnet policy file.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: tailnet-cluster-admins
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-admin
+subjects:
+  - apiGroup: rbac.authorization.k8s.io
+    kind: Group
+    name: tailnet-cluster-admins
