@@ -4,5 +4,6 @@ namespace: tailscale-operator-system
 resources:
   - helm.yaml
   - namespace.yaml
+  - connector.yaml
   - rbac.yaml
   - sealedsecret.yaml
