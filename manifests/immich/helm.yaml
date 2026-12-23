@@ -11,7 +11,7 @@ spec:
   chart:
     spec:
       chart: immich
-      version: "0.13.4"
+      version: "0.14.0"
       sourceRef:
         kind: HelmRepository
         name: immich
@@ -24,15 +24,15 @@ spec:
     - kustomize:
         images:
           - name: ghcr.io/immich-app/immich-server
-            newTag: v3.4.3
-            digest: sha256:28d427a66d98fd2812211fb596639eab213d3450472b458601cf8de8d2e81440
+            newTag: v4.0.1
+            digest: sha256:f77527b0defb6cb2a031913d654664096258383d80888cae77c15661b9593907
   values:
     controllers:
       main:
         containers:
           main:
             image:
-              tag: v3.4.3 # renovate: image=ghcr.io/immich-app/immich-server
+              tag: v4.0.1 # renovate: image=ghcr.io/immich-app/immich-server
             env:
               REDIS_HOSTNAME: redis-master.redis.svc
     immich:
