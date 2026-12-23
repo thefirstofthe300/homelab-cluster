@@ -6,11 +6,10 @@ resources:
   - service.yaml
   - rbac.yaml
   - sealedsecret.yaml
-  - images.yaml
 images:
   - name: dock.mau.dev/mautrix/signal
-    newTag: v0.2612.0 # {"$imagepolicy": "synapse:mautrix-signal:tag"}
-    digest: "sha256:53ceb6e558d5385c6ad7462b5918d13bedc0957925f7d918d935ef41f29a0928" # {"$imagepolicy": "synapse:mautrix-signal:digest"}
+    newTag: v0.2612.0
+    digest: "sha256:53ceb6e558d5385c6ad7462b5918d13bedc0957925f7d918d935ef41f29a0928"
 labels:
   - includeSelectors: true
     pairs:

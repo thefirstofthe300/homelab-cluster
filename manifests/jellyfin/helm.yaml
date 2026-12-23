@@ -20,11 +20,11 @@ spec:
     - kustomize:
         images:
           - name: docker.io/jellyfin/jellyfin
-            newTag: "12.4" # {"$imagepolicy": "jellyfin:jellyfin:tag"}
-            digest: sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771 # {"$imagepolicy": "jellyfin:jellyfin:digest"}
+            newTag: "12.4"
+            digest: sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771
   values:
     image:
-      tag: "12.4" # {"$imagepolicy": "jellyfin:jellyfin:tag"}
+      tag: "12.4" # renovate: image=docker.io/jellyfin/jellyfin
     jellyfin:
       env:
         - name: TZ
