@@ -10,3 +10,6 @@ data:
   REDIS_CON: redis://tubearchivist-redis:6379
   TA_HOST: "https://jellytube.seymour.family *"
   TA_AUTO_UPDATE_YTDLP: release
+  # The Jellyfin plugin can't fetch thumbnails with static auth on:
+  # https://github.com/tubearchivist/tubearchivist-jf-plugin/issues/103
+  DISABLE_STATIC_AUTH: "True"
