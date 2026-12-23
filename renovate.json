@@ -13,33 +13,62 @@
     {
       "customType": "regex",
       "description": "Paperless-ngx image tag in HelmRelease values",
-      "managerFilePatterns": ["/^manifests/paperless-ngx/helm\\.yaml$/"],
-      "matchStrings": ["tag: \"(?<currentValue>[^\"@]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?\""],
+      "managerFilePatterns": [
+        "/^manifests/paperless-ngx/helm\\.yaml$/"
+      ],
+      "matchStrings": [
+        "tag: \"(?<currentValue>[^\"@]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?\""
+      ],
       "autoReplaceStringTemplate": "tag: \"{{newValue}}{{#if newDigest}}@{{newDigest}}{{/if}}\"",
       "depNameTemplate": "ghcr.io/paperless-ngx/paperless-ngx",
       "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "Image tag and digest in HelmRelease kustomize post-renderers",
+      "managerFilePatterns": [
+        "/^manifests/(immich|nextcloud|jellyfin)/helm\\.yaml$/"
+      ],
+      "matchStrings": [
+        "- name: (?<depName>\\S+)\\n\\s+newTag: \"?(?<currentValue>[^\"\\s]+)\"?\\n\\s+digest: (?<currentDigest>sha256:[a-f0-9]+)"
+      ],
+      "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "Image tags in Helm values marked with a renovate comment",
+      "managerFilePatterns": [
+        "/^manifests/.+\\.yaml$/"
+      ],
+      "matchStrings": [
+        "tag: \"?(?<currentValue>[^\"\\s]+)\"? # renovate: image=(?<depName>\\S+)"
+      ],
+      "datasourceTemplate": "docker",
+      "depTypeTemplate": "helm-values-tag"
     }
   ],
   "packageRules": [
     {
-      "matchPackageNames": ["dock.mau.dev/mautrix/signal"],
+      "matchPackageNames": [
+        "dock.mau.dev/mautrix/discord",
+        "dock.mau.dev/mautrix/gmessages",
+        "dock.mau.dev/mautrix/signal"
+      ],
       "allowedVersions": "/^v0\\./"
     },
     {
-      "description": "Flux image automation owns tags and digests for these images",
-      "matchDatasources": [
-        "docker"
+      "description": "The values tag mirrors the post-renderer tag, which carries the digest",
+      "matchDepTypes": [
+        "helm-values-tag"
       ],
+      "pinDigests": false
+    },
+    {
+      "description": "Jellyfin also publishes date-stamped unstable tags such as 2026122112",
       "matchPackageNames": [
-        "ghcr.io/immich-app/immich-server",
-        "jellyfin/jellyfin",
-        "nextcloud",
-        "dock.mau.dev/mautrix/discord",
-        "dock.mau.dev/mautrix/gmessages",
-        "dock.mau.dev/mautrix/signal",
-        "ghcr.io/thefirstofthe300/rust-synapse-compress-state"
+        "docker.io/jellyfin/jellyfin"
       ],
-      "enabled": false
+      "allowedVersions": "/^\\d{1,3}\\.\\d+(\\.\\d+)?$/"
     }
   ]
 }

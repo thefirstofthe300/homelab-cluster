@@ -21,12 +21,12 @@ spec:
     - kustomize:
         images:
           - name: docker.io/library/nextcloud
-            newTag: 35.0.4 # {"$imagepolicy": "nextcloud:nextcloud:tag"}
-            digest: sha256:5595ae2387a168ecb18f68deb26bd6d18da38e10da689a1b229cc74a231a40cc # {"$imagepolicy": "nextcloud:nextcloud:digest"}
+            newTag: 35.0.4
+            digest: sha256:5595ae2387a168ecb18f68deb26bd6d18da38e10da689a1b229cc74a231a40cc
   values:
     image:
       flavor: apache
-      tag: 35.0.4 # {"$imagepolicy": "nextcloud:nextcloud:tag"}
+      tag: 35.0.4 # renovate: image=docker.io/library/nextcloud
     podAnnotations:
       backup.velero.io/backup-volumes: nextcloud-data
     nextcloud:
