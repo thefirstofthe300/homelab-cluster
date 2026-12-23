@@ -1,0 +1,46 @@
+---
+# Same objects the operator chart creates with
+# apiServerProxyConfig.allowImpersonation=true. Auth-mode kube-apiserver
+# ProxyGroup pods always run as the kube-apiserver-auth-proxy ServiceAccount.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: kube-apiserver-auth-proxy
+  namespace: tailscale
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: tailscale-auth-proxy
+rules:
+  - apiGroups: [""]
+    resources: ["users", "groups"]
+    verbs: ["impersonate"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: tailscale-auth-proxy
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: tailscale-auth-proxy
+subjects:
+  - kind: ServiceAccount
+    name: kube-apiserver-auth-proxy
+    namespace: tailscale
+---
+# Tailnet users reach this group through a tailscale.com/cap/kubernetes
+# impersonate grant in the tailnet policy file.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: tailnet-cluster-admins
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-admin
+subjects:
+  - apiGroup: rbac.authorization.k8s.io
+    kind: Group
+    name: tailnet-cluster-admins
