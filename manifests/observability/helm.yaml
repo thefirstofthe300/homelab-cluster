@@ -29,7 +29,16 @@ spec:
       upgradeJob:
         enabled: true
     alertmanager:
+      ingress:
+        enabled: true
+        ingressClassName: tailscale
+        hosts:
+          - alertmanager
+        tls:
+          - hosts:
+              - alertmanager
       alertmanagerSpec:
+        externalUrl: https://alertmanager.corgi-magellanic.ts.net
         secrets:
           - alertmanager-pushover
       config:
